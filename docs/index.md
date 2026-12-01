@@ -20,7 +20,7 @@ hero:
 
 ```bash
 curl -LO https://github.com/fabriziosalmi/patterns/releases/latest/download/nginx_waf.zip
-unzip nginx_waf.zip -d /etc/nginx/waf_patterns
+unzip nginx_waf.zip -d /etc/nginx/waf_patterns/nginx
 ```
 
 Or build from source &mdash; full toolchain instructions in [Getting Started](/getting-started).

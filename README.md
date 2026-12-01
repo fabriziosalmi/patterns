@@ -210,7 +210,7 @@ tested before it has anything real to measure.
 ```bash
 # Pick the archive that matches your stack
 curl -LO https://github.com/fabriziosalmi/patterns/releases/latest/download/nginx_waf.zip
-unzip nginx_waf.zip -d /etc/nginx/waf_patterns
+unzip nginx_waf.zip -d /etc/nginx/waf_patterns/nginx
 ```
 
 > Every target loads in its real server: see [Does it load?](#does-it-load). Releases are
