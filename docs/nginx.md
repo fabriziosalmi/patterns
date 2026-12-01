@@ -1,6 +1,6 @@
 # Nginx Integration
 
-This guide explains how to wire the generated rules into an Nginx configuration. Nginx is the one target whose output loads today: see [Does it load?](https://github.com/fabriziosalmi/patterns#does-it-load) for the other three.
+This guide explains how to wire the generated rules into an Nginx configuration. Every target's output loads in its real server: see [Does it load?](https://github.com/fabriziosalmi/patterns#does-it-load).
 
 ## Quick start
 

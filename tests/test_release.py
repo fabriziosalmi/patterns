@@ -257,6 +257,19 @@ check("issued by GitHub Actions, every time",
 check("and the workflow file it names is the one that is here",
       (REPO_ROOT / ".github" / "workflows" / IDENTITY.split("/workflows/")[1].split("@")[0]).is_file(), True)
 
+# The archive is flat, so the directory the pages unzip it into has to be the one the
+# Nginx examples include from: they were one level apart, and nginx -t failed on it.
+for page in ("README.md", "docs/index.md"):
+    text = (REPO_ROOT / page).read_text()
+    check(f"{page} unzips nginx_waf.zip where the examples include from",
+          re.findall(r"unzip nginx_waf\.zip -d (\S+)", text), ["/etc/nginx/waf_patterns/nginx"])
+included = set()
+for page in ("README.md", "docs/nginx.md", "docs/badbots.md"):
+    included |= set(re.findall(r"include (/etc/nginx/waf_patterns/\S+)/[\w.]+;", (REPO_ROOT / page).read_text()))
+check("and every Nginx example includes from that directory", sorted(included), ["/etc/nginx/waf_patterns/nginx"])
+check("no page says that only one target loads",
+      [p.name for p in sorted((REPO_ROOT / "docs").glob("*.md")) if "one target whose output loads" in p.read_text()], [])
+
 print(f"\n{checks - failures}/{checks} checks passed")
 if failures:
     print(f"{failures} failing")
