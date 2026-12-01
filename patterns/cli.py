@@ -13,7 +13,7 @@ The command line: `python3 -m patterns <command>`.
 
 `build` writes each target under `--out` (default `waf_patterns`) in a directory
 named after it, and with `--all` the coverage matrix as `coverage.json` beside
-them. It refuses to write anything if a target would write a regular expression
+them. A generated file an earlier build left there and this one does not write is removed. It refuses to write anything if a target would write a regular expression
 its engine does not compile. With `--check` it writes nothing and exits 1 if the
 files on disk are not what the IR produces, which is how CI tells a stale commit.
 
@@ -44,6 +44,7 @@ import json
 
 from patterns import backends, coverage, diff, ir, release
 from patterns.backends import Compiled
+from patterns.backends._common import GENERATED
 
 logger = logging.getLogger("patterns")
 
@@ -101,6 +102,34 @@ def write_files(files: Dict[str, str], directory: Path, check: bool = False) -> 
     return problems
 
 
+def remove_stale(files: Dict[str, str], directory: Path, check: bool = False) -> List[str]:
+    """
+    Removes the files an earlier build wrote into `directory` and this one does not.
+
+    What ships in an archive is the whole directory, so a file that is no longer written
+    stays in it, and goes on being read. A rule set that renames or drops a list leaves
+    one behind: CRS 4.31 turned two phrase lists into regular expressions. Only a file
+    that says it was generated here is touched: `--out` can be a directory with other
+    things in it, and the README and the bad-bot list are written by something else.
+
+    Returns:
+        With `check`, what is wrong: one line per file that is left over. Empty otherwise.
+    """
+    problems: List[str] = []
+    for path in sorted(directory.glob("*")):
+        if path.name in files or not path.is_file():
+            continue
+        with open(path, "rb") as f:
+            if not f.readline().startswith(GENERATED.encode("utf-8")):
+                continue
+        if check:
+            problems.append(f"left over: {path}")
+            continue
+        path.unlink()
+        logger.info(f"Removed {path}, which is no longer written")
+    return problems
+
+
 def build_target(target: str, rules: ir.IR, directory: Path, check: bool = False) -> List[str]:
     """
     Builds one target into `directory`, or compares what is there.
@@ -114,7 +143,8 @@ def build_target(target: str, rules: ir.IR, directory: Path, check: bool = False
     Returns:
         With `check`, what is wrong. See `write_files`.
     """
-    return write_files(backends.get(target).render(rules), directory, check)
+    files = backends.get(target).render(rules)
+    return write_files(files, directory, check) + remove_stale(files, directory, check)
 
 
 def _list(args: argparse.Namespace) -> int:
@@ -172,6 +202,7 @@ def _build(args: argparse.Namespace) -> int:
     problems: List[str] = []
     for target in targets:
         problems += write_files(compiled[target].files, args.out / target, check=args.check)
+        problems += remove_stale(compiled[target].files, args.out / target, check=args.check)
     if args.all:
         matrix = coverage.to_json(coverage.report(
             rules, {t: (backends.get(t), compiled[t]) for t in targets}))

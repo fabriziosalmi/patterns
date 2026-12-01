@@ -179,6 +179,31 @@ try:
     check("a file that is gone is reported", (code, "missing: " + str(stale / "haproxy" / "waf.cfg") in out), (1, True))
     check("--check writes nothing", (stale / "haproxy" / "waf.cfg").exists(), False)
 
+    print("what an earlier build left behind")
+    # CRS 4.31 dropped two phrase lists. The files written for 4.30 stayed in the
+    # directories, and every nightly build stopped on them.
+    left = tmp / "left"
+    shutil.copytree(out_a, left)
+    stale_files = []
+    for target in TARGETS:
+        current = next(p for p in sorted((left / target).iterdir()) if p.name not in ("README.md",))
+        old = left / target / "dropped-upstream.data"
+        old.write_bytes(current.read_bytes().splitlines(keepends=True)[0] + b"phrase\n")
+        (left / target / BOTS[target]).write_text("# somebody else's\n")
+        (left / target / "mine.conf").write_text("# not generated here\n")
+        stale_files.append(old)
+    code, out, _ = patterns("build", "--all", "--out", str(left), "--check")
+    check("--check names every file that is left over",
+          (code, sorted(line for line in out.splitlines() if line.startswith("left over"))),
+          (1, sorted(f"left over: {p}" for p in stale_files)))
+    check("--check removes nothing", all(p.exists() for p in stale_files), True)
+    code, _, _ = patterns("build", "--all", "--out", str(left))
+    check("a build removes them", (code, [p for p in stale_files if p.exists()]), (0, []))
+    check("and leaves what it did not write",
+          [p for t in TARGETS for p in (left / t / BOTS[t], left / t / "mine.conf") if not p.exists()], [])
+    code, _, _ = patterns("build", "--all", "--out", str(left), "--check")
+    check("and then everything matches", code, 0)
+
     print("the same files every time")
     by_seed = {}
     for seed in (1, 2, 3):
