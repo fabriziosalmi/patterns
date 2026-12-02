@@ -6,23 +6,25 @@
 # Left out, an ordinary client would be refused: Citoid (matches citoid)
 # Left out, an ordinary client would be refused: Disco (matches discord link preview)
 # Left out, an ordinary client would be refused: Pingdom (matches pingdom)
+# Left out, an ordinary client would be refused: Prometheus\/ (matches a metrics scraper)
 # Left out, an ordinary client would be refused: StatusCake (matches statuscake)
 # Left out, an ordinary client would be refused: WhatsApp (matches whatsapp link preview)
 # Left out, an ordinary client would be refused: Yandex(?!Search) (matches yandexbot)
 # Left out, an ordinary client would be refused: ZoteroTranslationServer (matches zotero-translation-server)
-# Left out, an ordinary client would be refused: [a-z0-9\-_]*(bot|crawl|headless|archiver|transcoder|spider|uptime|validator|fetcher|cron|checker|reader|extractor|monitoring|analyzer|scraper) (matches googlebot)
+# Left out, an ordinary client would be refused: [a-z0-9\-_]*(bot|crawl|headless|archiver|transcoder|spider|uptime|validator|fetcher|checker|reader|extractor|monitoring|analyzer|scraper) (matches googlebot)
 # Left out, an ordinary client would be refused: acebookexternalhit\/ (matches facebook link preview)
 # Left out, an ordinary client would be refused: baidu\.com (matches baiduspider)
 # Left out, an ordinary client would be refused: facebookexternalhit (matches facebook link preview)
 # Left out, an ordinary client would be refused: oBot (matches slack link preview)
 \ YLT
-008\/
+(^| )008\/
 13TABS
 192\.comAgent
 1Pilot
 1h4x\.com
 2GDPR\/
 2ip\.ru
+360JK
 360Spider
 404checker
 404enemy
@@ -49,12 +51,15 @@ Adstxtaggregator
 Adyen HttpClient
 AfD-Verbotsverfahren
 AffiliateLabz\/
+Aggrivator
 Ahrefs
 AhrefsBot
 Ai2Bot
 AiHitBot
 Aipbot
 Airmail
+Akregator\/
+AlertSite
 Alexibot
 Alibaba\.Security\.Heimdall
 Aliyun
@@ -62,6 +67,10 @@ AliyunSecBot
 AllSubmitter
 Alligator
 AlphaBot
+Amazon Music Podcast
+Amazon Route 53 Health Check
+AmazonBuyForMe
+Amzn-User
 Anarchie
 Anarchy
 Anarchy99
@@ -69,8 +78,12 @@ AndroidDownloadManager
 Anemone
 AngleSharp
 Ankit
+AnnounceCast\/
+Anomura
 Ant\.com
+AntennaPod\/
 Anthill
+Anthropic-Claude
 Anturis Agent
 AnyEvent-HTTP\/
 Apache Ant\/
@@ -79,22 +92,28 @@ Apache OpenOffice
 Apache-HttpAsyncClient
 ApacheBench
 Apexoo
+Apidog\/
 AportWorm\/
 AppBeat\/
 AppEngine-Google
+AppInsights
 AppleSyndication
 Aprc\/[0-9]
 Arachmo
+Arachni\/
 Arachnophilia
+ArtelLeadRadar
 Arukereso
 Asana\/
 Ask Jeeves
 AskQuickly
 Aspiegel
+Assetnote\/
 Asterias
 Astute
 Atomseobot
 Attach
+Authory\/
 AutomaticWPTester
 Autonomy
 AwarioBot
@@ -102,6 +121,7 @@ AwarioRssBot
 AwarioSmartBot
 B-l-i-t-z-B-O-T
 BBBike
+BBC-Forge-URL-Monitor
 BCKLINKS
 BDCbot
 BDFetch
@@ -109,6 +129,7 @@ BKCTwitterUnshortener\/
 BLEXBot
 BPImageWalker
 BUbiNG
+BW\/[0-9.]+; bit\.ly\/
 BackDoorBot
 BackStreet
 BackWeb
@@ -132,15 +153,17 @@ Bewica-security-scan
 Bidtellect
 BigBozz
 Bigfoot
+Bilbo\/
+BinaryCanary
 BingLocalSearch
 BingPreview
 Bitacle
 Bitrix link preview
-Black Hole
 BlackWidow
 Black\ Hole
 Blackboard
 Blackboard Safeassign
+Blackbox Exporter
 BlockNote\.Net
 BlogBridge
 BlogPulseLive
@@ -150,6 +173,7 @@ Bloglovin
 Blogtrottr
 Blow
 BlowFish
+Bluesky Cardyb
 Boardreader
 Bolt
 Boost\.Beast
@@ -170,6 +194,7 @@ Bullseye
 BunnySlippers
 Burf Search
 Butterfly\/
+Buttondown RSS
 BuzzSumo
 Bytespider
 CAAM\/[0-9]
@@ -181,7 +206,9 @@ CISPA Vulnerability Notification
 CISPA Web Analyser
 CJNetworkQuality
 CMS-Security-Auditor
+CMSLookup
 CODE87
+CSE-Scanner
 CSHttp
 CSSCheck
 CakePHP
@@ -189,11 +216,16 @@ Calculon
 Camoufox
 Canary%20Mail
 CaretNail
+Castamatic\/
+CastboxFeedParser
+Castopod\/
+Catchpoint
 CazoodleBot
 Cegbfeieh
 CensysInspect
 Cerberian Drtrs
 ChangesMeter
+Character-AI
 Charlotte
 ChatGPT-User
 CheTeam
@@ -203,22 +235,33 @@ CherryPicker
 ChinaClaw
 Chirp\/
 Chlooe
+Choosito
 Chromaxa
+Chrome Privacy Preserving Prefetch Proxy
 CirrusExplorer
 Claritybot
 Clarsentia
 Claude-User
 ClaudeBot
+ClickUpLinkUnfurler
 Cliqzbot
 Cloud mapping
 CloudEndure
 CloudFlare-AlwaysOnline
 Cloud\ mapping
+Cloudflare Custom Hostname Verification
+Cloudflare-?Diagnostics
+Cloudflare-AutoRAG
 Cloudflare-Healthchecks
+Cloudflare-Radar-Scanner
 Cloudflare-SSLDetector
+Cloudflare-Smart-Transit
+Cloudflare-Traffic-Manager
+CloudflareRadarURLScanner
 Cloudinary
 Cocolyzebot
 Cogentbot
+Cohere-Command
 ColdFusion
 Collector
 CommaFeed
@@ -228,6 +271,7 @@ CookieReports
 Copier
 CopyRightCheck
 Copyscape
+CopyvioDetector
 Cosmos
 Cosmos4j\.feedback
 Covario-IDS
@@ -238,17 +282,21 @@ Crawling\ at\ Home\ Project
 CrazyWebCrawler
 Crescent
 Criteo
+CronDroid
+Cronless
 Crowsnest
 CrunchBot
 Cula\/
 Curious
 Curious George
 Custo
+CybaaAgent
 CyberConvoyScout
 CyotekWebCopy
 DAP\/NetHTTP
 DBLBot
 DIIbot
+DISCo Pump
 DMBrowser
 DNSPod-reporting
 DSearch
@@ -258,16 +306,22 @@ DareBoost
 DataCha0s
 DataXu
 DatabaseDriverMysqli
+Datadog Agent
 DatadogSynthetics
+Datadog\/Synthetics
 Datafeedwatch
 Datanyze
 DataparkSearch
 Daum(oa)?[ \/][0-9]
 DebugBear$
+Deezer Podcasters
 Demon
+DepSpid
+Detectify
 DeuSu
 Deusu
 Devil
+Devin\/
 Digg
 Digincore
 DigitalPebble
@@ -281,17 +335,24 @@ Disqus\/
 DittoSpyder
 DnBCrawler-Analytics
 DnyzBot
+Do Not Track Verifier
 Dolphin http client
 DomCopBot
 DomainAppender
 DomainCrawler
+DomainDrift\/
 DomainLabz
+DomainProbe
 DomainSigmaCrawler
 DomainStatsBot
 Domains Project\/
 Domains\ Project
 Donuts Content Explorer
+Dormouse\/
 Dotbot
+Downcast\/
+Download Master
+Download Ninja
 Download Wonder
 Download\ Wonder
 DowntimeDetector
@@ -303,19 +364,21 @@ DynatraceSynthetic
 EARTHCOM
 ECCP
 EMail Exractor
-EMail Wolf
 EMail\ Siphon
 EMail\ Wolf
 Easy-Thumb
+EasyCron
 EasyDL
 Ebingbong
 Ecxi
+EdgeWatch
 EirGrabber
 ElectricMonk
 EmailWolf
 Embarcadero
 Embed PHP Library
 Embedly
+Episode Duration Lookup
 EroCrawler
 EventMachine HttpClient
 Everwall Link Expander
@@ -326,6 +389,7 @@ Exabot
 ExactSearch
 ExaleadCloudview
 Excel\/
+Exchange check
 ExoRank
 Exploratodo
 Express WebPictures
@@ -336,6 +400,7 @@ ExtractorPro
 Extreme Picture Finder
 Extreme\ Picture\ Finder
 EyeNetIE
+Ezgif\/
 Ezooms
 FHscan
 FacebookBot
@@ -344,7 +409,9 @@ FavOrg
 Faveeo
 Favicon downloader
 FediAct Service
+FediList Agent
 Feed Wrangler
+FeedBlitz
 FeedBooster
 FeedBucket
 FeedBunch\/
@@ -353,6 +420,7 @@ FeedViewer\/
 FeedZcollector
 Feedable\/
 Feedbin
+Feeddler(RSS|Pro)
 Feedly
 FeedshowOnline
 Feedshow\/
@@ -365,6 +433,7 @@ Fever\/[0-9]
 Fiery%20Feeds
 Filestack
 Fimap
+FinderGo\/
 Firefox/7\.0
 FlashGet
 FlipboardBrowserProxy
@@ -373,11 +442,15 @@ FlipboardRSS
 Florienzh\/
 Flunky
 Foobot
+FormFinder\/
 ForusP
 FoundSeoTool
+FreePBX-Scanner
 Freeuploader
 FreshRSS
+Friendica
 FrontPage
+Functionize
 Funnelback
 Fuzz
 Fuzz Faster U Fool
@@ -392,6 +465,7 @@ GTmetrix
 GalaxyBot
 GeedoProductSearch
 GeedoShopProductFinder
+Gemini-Deep-Research
 Genieo
 GenomeCrawlerd
 GentleSource
@@ -407,6 +481,7 @@ Ghost Inspector
 GigablastOpenSource
 Gigabot
 GitHub-Hookshot
+GitHubCopilotChat
 GitLab\/
 Go [\d\.]* package http
 Go http package
@@ -433,22 +508,35 @@ Google-Ads
 Google-Adwords
 Google-Agent
 Google-Apps-Script
+Google-Assess
+Google-BusinessLinkVerification
+Google-CWS
 Google-Calendar-Importer
+Google-Cloud-Scheduler
 Google-Firebase
 Google-HTTP-Java-Client
 Google-HotelAdsVerifier
 Google-InspectionTool
+Google-Lens
+Google-NotebookLM
+Google-Pinpoint
 Google-Podcast
 Google-Publisher-Plugin
 Google-Read-Aloud
 Google-SMTP-STS
+Google-Safety
 Google-SearchByImage
+Google-Shopping-Quality
 Google-Site-Verification
+Google-Sites-Thumbnails
 Google-Structured-Data-Testing-Tool
 Google-Transparency-Report
 Google-Youtube-Links
+Google-ilp
 Google-speakr
+GoogleAdSenseInfeed
 GoogleAgent-Mariner
+GoogleAgent-URLContext
 GoogleAssociationService
 GoogleDocs
 GoogleHC\/
@@ -461,6 +549,7 @@ Gookey
 Gotit
 GrabNet
 Grabber
+Grafana\/
 Grafula
 Grammarly
 GrapeFX
@@ -475,6 +564,7 @@ HF-Research\/
 HMView
 HTMLparser
 HTTP Banner Detection
+HTTP Retriever
 HTTP-Header-Abfrage
 HTTP-Tiny
 HTTP::Lite
@@ -496,6 +586,7 @@ HaxerMen
 HeartRails_Capture
 Heritrix
 Hexometer
+HiDownload
 Hloader
 Holmes
 HonesoSearchEngine
@@ -509,11 +600,14 @@ HubSpot\
 HubSpot-Link-Resolver
 Humanlinks
 HybridBot
+Hydrozen\.io
 IAB-Tech-Lab
+IAS Wombles
 IDBTE4M
 IDBot
 IDG Twitter Links Resolver
 IDwhois\/
+IFTTT\/
 IODC
 IPS\/[0-9]
 IPWorks HTTP\/S Component
@@ -528,11 +622,13 @@ IlseBot
 Image Fetch
 Image Sucker
 ImageEngine\/
+ImageProxy\/
 ImageVisu\/
 Image\ Fetch
 Image\ Sucker
 ImagesiftBot
 Imagga
+ImportDomains
 InAGist
 InDesign%20CC
 Inboxb0t
@@ -540,12 +636,14 @@ IndeedBot
 Indy Library
 Indy\ Library
 InetURL
+InfoGuardDisclosureResearch
 InfoNaviRobot
 InfoTekies
 InfoWizards Reciprocal Link
 Information\ Security\ Team\ InfraSec\ Scanner
 InfraSec\ Scanner
 Infrawatch\/[0-9]
+Inspici
 Instapaper
 Integrity
 Intelliseek
@@ -563,6 +661,7 @@ JOC\ Web\ Spider
 JS-Kit
 JamesBOT
 Jaunt\/
+Java-http-client\/
 Java.*outbrain
 Jbrofuzz
 JennyBot
@@ -585,9 +684,12 @@ JungleKeyThumbnail
 JustView
 Jyxobot
 KOCMOHABT
+Kapere
 Kaspersky Lab CFR link resolver
+Kaupr\/
 Kelny\/
 Kenjin\ Spider
+KenyaDomainScorer
 Kerrigan\/
 KeyCDN
 Keybot\ Translation-Search-Machine
@@ -600,6 +702,8 @@ Kinza
 Kml-Google
 Kozmosbot
 KumKie
+LAC_IAHarvester
+LAIONDownloader
 LNSpiderguy
 LWP::Simple
 LYT\.SR
@@ -610,20 +714,24 @@ Lavf\/
 Leap
 LeechFTP
 LeechGet
+LetrixLabs
 LexiBot
 Lftp
 LibVLC
 LibWeb
+Library Of Congress Web Archiving
 Libwhisker
 Licorne
 LieBaoFast
 Liferea\/
 Lighthouse
+Lightpanda
 Lightspeedsystems
 Likse
 Link Valet
 LinkAlarm\/
 LinkAnalyser
+LinkBloom
 LinkExaminer
 LinkPreview
 LinkScan
@@ -639,14 +747,18 @@ LinqiaRSSBot
 LinqiaScrapeBot
 Lipperhey
 Lipperhey\ Spider
+ListenNotes
 Litemage_walker
 Lmspider
 LoadImpactRload
 LongURL API
 Ltx71
 Lucee \(CFML Engine\)
+LumeWebScan
+Luminary\/[0-9]
 Lush Http Client
 MFC_Tear_Sample
+MFHttpScan
 MIDown tool
 MIDown\ tool
 MIIxpc
@@ -657,6 +769,7 @@ MSFrontPage
 MSIECrawler
 MTRobot
 MVAClient
+MaCoCu
 MacOutlook\/
 Mag-Net
 MagentaNews\/
@@ -667,13 +780,17 @@ Mail::STS
 MailChimp
 Mail\.Ru
 Mailpit\/
+MainWP
 Majestic-SEO
 Majestic12
 Majestic\ SEO
+ManageWP
 Mandrill
+Manus-User
 MapperCmd
 MarkMonitor
 MarkWatch
+MarketGoo
 Mass Downloader
 Mass\ Downloader
 Masscan
@@ -691,7 +808,9 @@ MegaIndex\.ru
 MeltwaterNews
 Melvil Rawi
 MemGator
+Meta-ExternalHit\/
 MetaURI
+Metacast
 Metaspinner
 Metauri
 MicroMessenger
@@ -724,11 +843,13 @@ MolokaiBot
 MonSpark
 MonTools
 Monit\/
+MonitoRSS\/
 Monitority\/
 Moreover
 Morfeus Fucking Scanner
 Morfeus\ Fucking\ Scanner
 Morning Paper
+Morningscore
 MovableType
 Mozlila
 Mozlila\/
@@ -737,9 +858,12 @@ Mr\.4x3 Powered
 Mrcgiguy
 Msrabot
 MuckRack\/
+MuscatFerret
 Musobot
 MxToolbox\/
+MyCellar\/
 NETCRAFT
+NETVIGIE
 NG-Search
 NICErsPRO
 NLNZ_IAHarvester
@@ -749,6 +873,7 @@ Name Intelligence
 NameFo\.com
 Name\ Intelligence
 Nameprotect
+NaverJapan
 Navroad
 NearSite
 Needle
@@ -758,6 +883,7 @@ NetAnts
 NetLyzer
 NetMechanic
 NetNewsWire
+NetScope-DomainScanner
 NetShelter ContentScan
 NetSpider
 NetSystemsResearch
@@ -768,6 +894,7 @@ Netcraft
 Netpursual
 Netsparker
 Nettrack
+Netumo
 Netvibes
 NetworkingExtension
 Neustar WPM
@@ -775,7 +902,9 @@ NeutrinoAPI
 NewRelicPinger
 NewsBlur .*Finder
 NewsGator
+Newsboat\/
 Nexgate Ruby Client
+NextCloud-News
 NextGenSearchBot
 Next\.js Middleware
 Nibbler
@@ -792,6 +921,7 @@ Nodemeter
 Norton-Safeweb
 Notifixious
 NotionEmbedder
+Notion\/[0-9.]+ \(https:\/\/notion\.so
 NovaAct
 Nuclei
 Nutch
@@ -799,6 +929,7 @@ Nuzzel
 Nymesis
 OMSC
 OPPO A33
+ORTc\.me
 Observatory\/
 Ocelli\/
 Octopus
@@ -808,11 +939,14 @@ Offline Navigator
 Offline\ Explorer
 Offline\ Navigator
 OgScrper
+Oh Dear
 OnCrawl
 Online Domain Tools
 Open Source RSS
 OpenCalaisSemanticProxy
+OpenGraph\.io
 OpenLinkProfiler
+OpenRSS
 OpenVAS
 Openfind
 Openstat\/
@@ -826,11 +960,12 @@ OutclicksBot
 OutfoxBot
 Outlook-Express
 Outlook-iOS
+Overcast\/
 Owler
-Owlin
 OxfordCloudService
 PDF24 URL To PDF
 PECL::HTTP
+PHP-SOAP\/
 PHPCrawl
 POE-Component-Client-HTTP
 PRTG Network Monitor
@@ -861,6 +996,7 @@ Perplexity-User
 Petalbot
 PhantomJS Screenshoter
 PhantomJS\/
+PhishBucketRust
 Photon\/
 Pi-Monster
 Picscout
@@ -876,19 +1012,34 @@ Pixray
 Pizilla
 Plagger\/
 PlayStore-Google
+Playapod\/
 PleaseCrawl
 Pleroma\ 
 Ploetz \+ Zeller
 Plukkie
+PocketCasts\/
 PocketImageCache
 PocketParser
 Pockey
+Podbay\/
+Podbean
 PodcastAddict\/
+PodcastGuru\/
+PodcastRepublic\/
+Podcasts\/[0-9]+.*CFNetwork
+Podchaser
+Podfriend\/
+Podimo\/
+Podplay-Podcast-Sync
+Podscribe\/
+Podtrac
+Podverse
 Polymail\/
 Pompos
 Porkbun
 Port Monitor
 PostPost
+PostitLeadDiscovery
 PostmanRuntime
 PowerPoint\/
 Prebid
@@ -902,6 +1053,7 @@ ProWebWalker
 Probethenet
 Project ?25499
 Project-Resonance
+ProspectorBR
 Protopage
 Proximic
 Psbot
@@ -912,27 +1064,31 @@ PyCurl
 Python-httplib2
 Python-urllib
 Python-xmlrpc
-QQDownload
 Qirina Hurdler
 QrafterPro
 Qseero
 Qualidator
+Qualys
 QueryN Metasearch
 QueryN\ Metasearch
 Quick-Crawler
 QuiteRSS
 Quora Link Preview
 Qwantify
+REST::Client\/
 ROI Hunter
 RPT-HTTPClient
+RSSAPI\/
 RSSMix\/
 RSSOwl
+RSSRadio
 RSSingBot
 RSiteAuditor
 Radian6
 RadioPublicImageResizer
 Railgun\/
 Rainbot
+Rainmeter WebParser
 RankActive
 RankActiveLinkBot
 RankFlex
@@ -942,10 +1098,12 @@ RankingBot2
 Rankivabot
 RankurBot
 RapidLoad\/
+RawVoice Generator
 Re-re
 Re-re Studio
 ReGet
 ReactorNetty
+ReadKit\/
 Readability
 RealDownload
 RealPlayer%20Downloader
@@ -956,7 +1114,9 @@ RecurPost\/
 RedesScrapy
 ReederForMac
 Reeder\/
+Rephonic\/
 RepoMonkey
+Research JLU
 ResponseCodeTest
 RestSharp
 Riddler
@@ -966,6 +1126,7 @@ Robosourcer
 Robozilla
 RocketCrawler
 Rogerbot
+RootEvidence
 RuxitSynthetic
 RyowlEngine
 SAP NetWeaver Application Server
@@ -987,13 +1148,16 @@ SMARTSEO-checker
 SMRF URL Expander
 SMTBot
 SMUrlExpander
+SPAA\/[0-9]
 SPDYCheck
 SPEng
 SSL Labs
+SalamandraVLM
 SalesIntelligent
 Saleslift
 SauceNAO
 Scamadviser-Frontend
+ScamadviserExternalHit
 ScanAlert
 Scanbot
 Scoop
@@ -1014,6 +1178,10 @@ SearchSight
 SearchWP
 Searchestate
 SearchmetricsBot
+Sectigo DCV
+SecurityHeaders
+SecurityScanner\/
+Secweb-Sectxt
 Seeker
 Seekport
 SeekportBot
@@ -1037,8 +1205,11 @@ SeoSiteCheckup
 Seobility
 SeobilityBot
 Seomoz
+SerpReputationManagementAgent
+Server ?Density
 Seznam
 Shap-User
+Shareaholic
 Shelob
 Shodan
 ShopWiki
@@ -1047,10 +1218,10 @@ ShortLinkTranslate
 Sideqik
 Siege
 Silktide
+Simbiat Software
 SimplePie
 SimplyFast
 Siphon
-Site Sucker
 Site-Shot\/
 Site24x7
 SiteAuditBot
@@ -1078,11 +1249,14 @@ Slack\/
 SlySearch
 SmartDownload
 Snake
+Snap ?URL ?Preview
 SnapSearch
 Snapbot
 Snappy
 Snarfer\/
 SniffRSS
+Snipd\/
+SnoopSecInspect
 Snoopy
 SnowHaze Search
 SocialRankIOBot
@@ -1096,6 +1270,7 @@ SpamExperts
 Spammen
 SpankBot
 Spanner
+Sparkler\/
 Spawning-AI
 Spbot
 Specificfeeds
@@ -1111,6 +1286,8 @@ Sqworm
 StackRambler
 Statastico\/
 Statically-
+SteamChatImageProxy
+SteamChatURLLookup
 Steeler
 Stratagems Kumo
 Stripe\/
@@ -1139,15 +1316,19 @@ T0PHackTeam
 T8Abot
 TLM-Audit-Scanner
 TLSProbe\/
+TTD-Content
+TagInspector
 Tarantula\/
 Taringa UGC
 TarmotGezgin
 Teleport
+Teleport Pro
 TeleportPro
 Telesoft
 Telesphoreo
 Telesphorep
 Tenon\.io
+Tentacles, Like iTunes
 Test Certificate Info
 Tetrahedron
 TextRazor Downloader
@@ -1158,6 +1339,7 @@ The Knowledge AI
 TheNomad
 The\ Intraformant
 Thinklab
+ThousandEyes
 ThumbSniper
 Thumbor
 Thumbshots
@@ -1172,6 +1354,8 @@ Toweyabot
 Traackr\.com
 Tracemyfile
 Trackuity
+Trae-Agent
+Transistor\.fm\/
 TrapitAgent
 Trendiction
 Trendictionbot
@@ -1179,6 +1363,8 @@ Trendsmap
 True_Robot
 TryJsoup
 TulipChain
+TuneIn-?RssParser
+TuneIn-DirMon
 Turingos
 Turnitin
 TurnitinBot
@@ -1187,16 +1373,20 @@ Tweezler\/
 TwengaBot
 Twice
 Twikle
+TwinAgent
+TwinWaveScanner
 Twingly
 Twisted PageGetter
 Typhoeus
+UCSBNetworkMeasurement
+UGAResearchAgent
 URL Verifier
 URLTester
 URL\/Emacs
 URLitor
 URLy Warning
 URLy\ Warning
-URLy\.Warning
+UdV-AI-Research
 UdmSearch
 UnisterBot
 UniversalFeedParser
@@ -1208,6 +1398,8 @@ Uptimia
 UrlTrends Ranking Updater
 Urlcheckr
 Urlstat
+UseAI\/
+UtilMind HTTPGet
 V-BOT
 VB Project
 VB\ Project
@@ -1216,10 +1408,13 @@ VSB-TUO\/
 VYU2
 Vacuum
 Vagabondo
+Valimail\/
 VelenPublicWebCrawler
 VeriCiteCrawler
 Verity
+ViberUrlDownloader
 VidibleScraper
+Vienna\/[0-9]
 Virusdie
 Visual Rights Group
 VoidEYE
@@ -1240,6 +1435,7 @@ WP Engine Install Performance API
 WP Rocket
 WP-Safe-Scanner
 WPScan
+WPUmbrella
 WWW-Collector-E
 WWW-Mechanize
 WWW::Document
@@ -1255,14 +1451,13 @@ WbSrch\/
 WeLikeLinks
 WeSEE
 Web Auto
-Web Collage
 Web Downloader\/[0-9]
 Web Enhancer
 Web Fetch
 Web Fuck
+Web Image Collector
 Web Pix
 Web Sauger
-Web Sucker
 Web spyder
 Web-sniffer
 WebAuto
@@ -1285,6 +1480,7 @@ WebImageCollector
 WebImages
 WebIndex
 WebLeacher
+WebMon\/
 WebPix
 WebReaper
 WebSauger
@@ -1356,6 +1552,7 @@ Y!J-[A-Z][A-Z][A-Z]
 YP\.PL
 Yaanb
 Yahoo Link Preview
+Yahoo:LinkExpander
 YahooCacheSystem
 YahooMailProxy
 YahooYSMcm
@@ -1373,9 +1570,9 @@ Zauba
 Zemanta Aggregator
 Zend\\Http\\Client
 Zend_Http_Client
+Zendesk Webhook
 Zermelo
 Zeus
-Zeus\ 
 Zitebot
 ZmEu
 ZnHTTP
@@ -1386,6 +1583,7 @@ Zoom\.Mac
 ZoominfoBot
 ZumBot
 ZyBorg
+\$\{jndi:
 ^Aether
 ^Amazon Simple Notification Service Agent$
 ^Amazon-Route53-Health-Check-Service
@@ -1393,10 +1591,12 @@ ZyBorg
 ^COMODO DCV
 ^Calypso v\/
 ^Corax
+^DA [0-9]
 ^DHSH
 ^DangDang
 ^Dart\/[0-9]
 ^DavClnt
+^Deno\/
 ^Expanse
 ^ExposureScanner
 ^FDM\ 
@@ -1421,8 +1621,11 @@ ZyBorg
 ^Nuclei
 ^PHP-AYMAPI\/
 ^PHP\/
+^Page Monitor \(
+^Playwright\/
 ^RMA\/
 ^Ruby|Ruby\/[0-9]
+^Spotify\/1\.0$
 ^Swurl\ 
 ^TLS tester\ 
 ^TheWebReport
@@ -1433,7 +1636,12 @@ ZyBorg
 ^b0t$
 ^bluefish\ 
 ^docker\/[0-9]
+^ds9 [0-9]
 ^git\/
+^iTMS
+^insomnia\/
+^k6\/
+^node$
 ^npm\/
 ^opencode(\/|$)
 ^pip\/
@@ -1446,6 +1654,7 @@ ZyBorg
 a3logics\.in
 a\.pr-cy\.ru
 aboutthedomain
+abuse\.xmco\.fr
 acme\.sectigo\.com
 acoon
 acrylicapps\.com\/pulp
@@ -1468,7 +1677,9 @@ allenai\.org
 allloadin
 alyze\.info
 amagit
+amazon-QBusiness
 amazon-Quick-on-behalf-of
+amazon-kendra
 amphp\/http-client
 annotate_google
 anthropic-ai
@@ -1481,19 +1692,25 @@ arquivo\.pt
 asafaweb
 asynchttp
 attohttpc
+audiobookshelf
 autocite
 autoemailspider
 awario\.com
 awin\.com
 axios\/
+azure-logic-apps
+babashka\.http-client
 backlink-check
 basicstate
 baypup\/
 biNu image cacher
 biglotron
+bigsur\.ai
 binlar
+bitdiscovery
 biz_Directory
 blackboardally
+bluesky-domain-status-classifier
 boitho\.com-dc
 caam dot crwlr at gmail dot com
 cah\.io\.community
@@ -1515,7 +1732,9 @@ coccoc
 coccocbot
 cognitiveseo
 cohere-ai
+collectd\/
 colly -
+colly\/[0-9]
 commonscan
 contactbigdatafr
 contentkingapp
@@ -1523,12 +1742,16 @@ convera
 copyright sheriff
 cortex\/
 cpp-httplib
+cpprestsdk\/
 crawler4j
 crawler\.feedback
+cron-?job
 curb
 curl
 cuwhois\/
+cyberscan\.io
 cybo\.com
+cypex\.ai\/scanning
 dBpoweramp
 dataforseo\.com
 dataforseobot
@@ -1537,9 +1760,12 @@ ddline
 deeris
 delve\.ai
 demandbase-bot
+developers\.cloudflare\.com\/security-center
 developers\.google\.com\/\+\/web\/snippet\/
 dlvr
 docoloc
+domain research project
+domainreanimator
 domainsproject\.org
 dotMailer content retrieval
 dotSemantic
@@ -1567,7 +1793,9 @@ fasthttp
 faviconarchive
 faviconkit
 feeder
+feeeed\/
 feeltiptop
+fhms-its-research-scanner
 findlink
 findthatfile
 fluffy
@@ -1578,6 +1806,7 @@ fragFINN\.de
 free thumbnails
 frontman
 g00g1e\.net
+gPodder\/
 gSOAP\/
 ganarvisitas
 gdnplus\.com
@@ -1600,6 +1829,7 @@ grokkit
 grouphigh
 grub-client
 gvfs\/
+hackermention
 hackney\/
 help@dataminr\.com
 heritrix
@@ -1621,14 +1851,17 @@ http_get
 http_request2
 http_requester
 httphr
+httprs\/
 httpscheck
 httpssites_power
 httpunit
 httrack
 huaweisymantec
 i2kconnect\/
+iGetter\/
 iGooglePortal
 iThemes Sync\/
+iVoox
 iZSearch
 ichiro
 igdeSpyder
@@ -1643,6 +1876,7 @@ infohelfer
 inpwrd\.com
 instabid
 integromedb
+internal dummy connection
 internetVista monitor
 internetVista\ monitor
 internet_archive
@@ -1659,7 +1893,10 @@ iubenda-radar
 janforman
 javelin\.io
 jobo
+jsdom\/
+kakaotalk-scrap
 khttp\/
+kiwitcms-gitops
 knows\.is
 kouio
 krawler\.dk
@@ -1667,8 +1904,10 @@ krynos
 kube-probe
 kubectl
 kulturarw3
+l9explore
 l9scan
 l9tcpid\/
+laion-huggingface-processor
 leakix
 leakix\.net
 letsencrypt
@@ -1703,6 +1942,7 @@ masscan\/
 mattermost
 meanpathbot
 mediawords
+meta-externalads
 meta-externalagent
 mio_httpc
 mixdata dot com
@@ -1713,6 +1953,7 @@ monitis
 montastic
 mowser
 muhstik-scan
+munin\/
 myseosnapshot
 nWormFeedFinder
 nagios
@@ -1721,8 +1962,10 @@ nbertaupete95
 netEstate\ NE\ Crawler
 netresearch
 nettle
+newsbeuter\/
 newsme
 newspaper\/
+newsrdr
 nghttp2
 nineconnections
 node-fetch
@@ -1749,14 +1992,18 @@ page scorer
 page2rss
 page\ scorer
 page_verifier
+pageburst
 panscient
 parsijoo
 pathscan\/[0-9]
 pcBrowser
 peerindex
+perlclient\/
 php-requests
+phpMyAdmin
 phpservermon
 ping\.blo\.gs
+pingping\.io
 pinterest\.com
 plumanalytics
 polaris\ version
@@ -1767,9 +2014,11 @@ postrank
 probe-image-size
 probely\.com
 probethenet
+project_patchwatch
 prospectb2b
 proximic
 pshtt, https scanning
+puf\/[0-9]
 pulsetic\.com
 python-httpx
 python-requests
@@ -1778,17 +2027,24 @@ quic-go-HTTP\/
 redback\/
 request\.js
 reqwest\/
+researchcyber\.net
+researchscan\.comsys
 ripz
+rocketmonitor
 s1z\.ru
 safe-agent-scanner
 satoristudio\.net
 sc-downloader
 scalaj-http
+scan@aegis\.network
 scan\.lol
+scanner\.ducks\.party
 scooter
 search\.marginalia\.nu
 search\.thunderstone
 searchenginepromotionhelp
+secureurl\.fwdcdn\.com
+securitee\.org
 semanticdiscovery
 semanticjuice
 sentry\/
@@ -1796,6 +2052,7 @@ seo-nastroj\.cz
 seo4ajax
 seobility
 seocompany
+seolyt
 seoscanners
 seositecheckup
 seostar
@@ -1804,9 +2061,11 @@ servernfo
 sexsearcher
 shortURL lengthener
 shrinktheweb
+sitebulb\.com
 sitechecker\.pro
 siteripz
 sitexy\.com
+sixy\.ch
 sli-systems\.com
 slider\.com
 slurp
@@ -1814,14 +2073,15 @@ smart-seo-tools\.sbs
 sniptracker
 sogou web
 sogouspider
+solarwinds
 sovereign\.ai
 sp_auditbot
 spaziodati
-speedy
 spray-can
 spy4x-domain-scanner
 spyfu
 spyonweb
+sqalix
 sqlmap
 ssl-tools
 suchen
@@ -1850,6 +2110,7 @@ twibble
 ubermetrics-technologies
 ubermetrics-technologies\.com
 uclassify
+uclient-fetch
 ultimate_sitemap_parser
 unchaos
 undici
@@ -1857,14 +2118,18 @@ unirest-java
 unshortenit
 updated
 updown\.io daemon
+uptrends
 urlresolver
 vBSEO
+veryhip
 via ggpht\.com GoogleImageProxy
 visionutils
 vkShare
 voltron
 voyager\/
 voyagerx\.com
+vu-server-health-scanner
+vuhuvRBT
 w3af\.org
 wangling
 web-capture\.net
@@ -1881,12 +2146,15 @@ websitepulse agent
 webtech\/
 wf84
 wget
+wheresitup
 wkhtmlto
 wmtips
 woorankreview
+workona-favicon-service
 worldping-api
 wotbox
 wp2shell
+wp2shell-check
 wpif
 wprecon\.com survey
 wscheck
@@ -1895,6 +2163,7 @@ x09Mozilla
 x22Mozilla
 xpymep([0-9]?)\.exe
 xpymep1\.exe
+xtate\/
 yacy
 yanga
 yeti
@@ -1902,4 +2171,5 @@ yomins\.com
 yoogliFetchAgent
 yourls\.org
 zauba\.io
+zelist\.ro
 zgrab
