@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+type: dataset
+message: "If you use patterns in research, benchmarks, or production documentation, please cite it as below."
+title: "patterns"
+abstract: "Automated OWASP CRS and Bad Bot Detection for Nginx, Apache, Traefik and HaProxy"
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/patterns"
+url: "https://github.com/fabriziosalmi/patterns"
+license: "MIT"
+version: "2026-12-02-crs-v4.31.0"
+date-released: "2026-12-02"
+keywords:
+  - bad-requests
+  - caddy
+  - caddyserver
+  - firewall-configuration
+  - firewall-rules
+  - malicious-url-detection
+  - owasp
+  - waf
+  - web-application-firewall
+  - apache
+  - mod-security
+  - nginx
+  - bot-detection
+  - crs
+  - python
+  - cybersecurity
+  - security-tooling
+  - reverse-proxy
+  - web-server
+  - dataset
+  - open-source
