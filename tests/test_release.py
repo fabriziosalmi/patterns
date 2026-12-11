@@ -270,6 +270,59 @@ check("and every Nginx example includes from that directory", sorted(included), 
 check("no page says that only one target loads",
       [p.name for p in sorted((REPO_ROOT / "docs").glob("*.md")) if "one target whose output loads" in p.read_text()], [])
 
+# --- the citation -----------------------------------------------------------
+# GitHub's "Cite this repository" reads CITATION.cff from the tagged commit, so that
+# commit has to name its own tag.
+citation = (REPO_ROOT / "CITATION.cff").read_text()
+cited = re.findall(r'(?m)^version: "(.*)"$', citation)
+cited_day = re.findall(r'(?m)^date-released: "(.*)"$', citation)
+check("CITATION.cff names a dated release, and the day in its tag",
+      [re.sub(r"-crs-[A-Za-z0-9._-]+$", "", v) for v in cited], cited_day)
+check("and it names exactly one", len(cited), 1)
+
+with tempfile.TemporaryDirectory() as tmp:
+    copy = Path(tmp) / "CITATION.cff"
+    copy.write_text(citation)
+    release.cite(copy, "2031-02-03-crs-v9.8.7-2", "2031-02-03")
+    check("cite() moves the version and the day, and no other line", copy.read_text().splitlines(),
+          ['version: "2031-02-03-crs-v9.8.7-2"' if line.startswith("version:")
+           else 'date-released: "2031-02-03"' if line.startswith("date-released:")
+           else line for line in citation.splitlines()])
+
+    broken = citation.replace("date-released:", "released:")
+    copy.write_text(broken)
+    try:
+        release.cite(copy, "2031-02-03-crs-v9.8.7", "2031-02-03")
+        refused = False
+    except ValueError:
+        refused = True
+    check("a file without one of the two lines is refused", refused, True)
+    check("and left as it was", copy.read_text(), broken)
+
+    # The command, on a night that publishes and on one that does not.
+    copy.write_text(citation)
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_OUTPUT"}
+    package = [sys.executable, "-m", "patterns", "package", "--date", "2031-02-03", "--cite", str(copy)]
+    night = subprocess.run(package + ["--out", f"{tmp}/first"], cwd=REPO_ROOT, env=env,
+                           capture_output=True, text=True, check=True)
+    named = json.loads(night.stdout)
+    check("a night that publishes cites the tag it publishes",
+          (named["publish"], f'version: "{named["tag"]}"' in copy.read_text().splitlines()), (True, True))
+    copy.write_text(citation)
+    night = subprocess.run(package + ["--out", f"{tmp}/second", "--previous-sums", f"{tmp}/first/SHA256SUMS"],
+                           cwd=REPO_ROOT, env=env, capture_output=True, text=True, check=True)
+    check("a night that publishes nothing leaves the citation alone",
+          (json.loads(night.stdout)["publish"], copy.read_text()), (False, citation))
+
+order = [workflow.find(text) for text in (
+    "--cite CITATION.cff", "git add owasp_rules.json", "git push\n",
+    'git show "$COMMIT:CITATION.cff"', 'gh release create "$TAG"')]
+check("the workflow cites, commits, checks the commit it tags, and then publishes",
+      (-1 not in order, order), (True, sorted(order)))
+check("the commit takes CITATION.cff with it",
+      bool(re.search(r"(?m)^\s+git add .*\bCITATION\.cff\b", workflow)), True)
+check("both package steps use the same day", workflow.count('--date "$DAY"'), 2)
+
 print(f"\n{checks - failures}/{checks} checks passed")
 if failures:
     print(f"{failures} failing")

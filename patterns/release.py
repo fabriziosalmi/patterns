@@ -136,6 +136,22 @@ def unchanged(previous: Optional[str], current: str) -> bool:
     return bool(before) and before == rules(current)
 
 
+def cite(citation: Path, tag: str, date: str) -> None:
+    """
+    Makes CITATION.cff name a release: its tag as the version, and its day.
+
+    Raises:
+        ValueError: The file does not have exactly one line for each. Nothing is
+            written then.
+    """
+    text = citation.read_text(encoding="utf-8")
+    for field, value in (("version", tag), ("date-released", date)):
+        text, found = re.subn(rf'(?m)^{field}: ".*"$', lambda _: f'{field}: "{value}"', text)
+        if found != 1:
+            raise ValueError(f"{citation} has {found} `{field}` lines, expected 1")
+    citation.write_text(text, encoding="utf-8")
+
+
 def checksums(directory: Path, names: Iterable[str]) -> str:
     """SHA256SUMS: a line per file, `<hash>  <name>`, sorted, as `sha256sum -c` reads."""
     return "".join(f"{sha256(directory / n)}  {n}\n" for n in sorted(names))

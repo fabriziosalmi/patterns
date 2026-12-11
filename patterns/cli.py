@@ -24,7 +24,8 @@ the whole of it. It reports and does not judge: it exits 0 whatever it finds.
 `package` writes what a release holds (one archive per target that is the same bytes
 for the same files, coverage.json, changes.json, SHA256SUMS and release.json) and
 chooses its tag. See patterns/release.py. With GITHUB_OUTPUT set it also writes
-`tag`, `publish` and `crs_ref` for the workflow.
+`tag`, `publish` and `crs_ref` for the workflow. `--cite CITATION.cff` makes that file
+name the release, if there is one to publish.
 
 `coverage` prints the matrix as a table. `--write` puts that table in the files
 that show it (README.md and docs/coverage.md, between `coverage:start` and
@@ -296,6 +297,8 @@ def _package(args: argparse.Namespace) -> int:
             args.out, args.source, args.rules, date, rules.crs_ref, args.commit, args.run_url,
             existing, previous,
             extra={"coverage.json": args.coverage, "changes.json": args.changes})
+        if args.cite and made["publish"]:
+            release.cite(args.cite, made["tag"], date)
     except ValueError as e:
         print(f"cannot name the release: {e}", file=sys.stderr)
         return 1
@@ -363,6 +366,8 @@ def _parser() -> argparse.ArgumentParser:
     pack.add_argument("--run-url", default="", help="the url of the workflow run")
     pack.add_argument("--existing-tags", type=Path, help="a file with the tags that are releases, one a line")
     pack.add_argument("--previous-sums", type=Path, help="the previous release's SHA256SUMS")
+    pack.add_argument("--cite", type=Path, metavar="CITATION.cff",
+                      help="if the release is to be published, make this file name it")
     pack.set_defaults(run=_package)
     return parser
 
