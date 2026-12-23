@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/fabriziosalmi/patterns"
 url: "https://github.com/fabriziosalmi/patterns"
 license: "MIT"
-version: "2026-12-02-crs-v4.31.0"
-date-released: "2026-12-02"
+version: "2026-12-23-crs-v4.32.0"
+date-released: "2026-12-23"
 keywords:
   - bad-requests
   - caddy

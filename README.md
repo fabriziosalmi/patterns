@@ -109,35 +109,35 @@ generated from the same record the files are built from, for all four targets
 ([how to read it](https://fabriziosalmi.github.io/patterns/coverage)):
 
 <!-- coverage:start -->
-Of the 761 records in the CRS v4.31.0 intermediate representation, what each target does:
+Of the 766 records in the CRS v4.32.0 intermediate representation, what each target does:
 
 | Target | Full | Approximate | Unsound | Dropped |
 |---|---:|---:|---:|---:|
-| Nginx | 11 | 158 | 0 | 592 |
-| Apache (ModSecurity) | 8 | 171 | 0 | 582 |
-| Traefik | 1 | 3 | 0 | 757 |
-| HAProxy | 7 | 172 | 0 | 582 |
-| Envoy | 7 | 176 | 0 | 578 |
+| Nginx | 11 | 156 | 0 | 599 |
+| Apache (ModSecurity) | 8 | 172 | 0 | 586 |
+| Traefik | 1 | 3 | 0 | 762 |
+| HAProxy | 7 | 173 | 0 | 586 |
+| Envoy | 7 | 177 | 0 | 582 |
 
 **Why a record is dropped**, by the first reason the backend found:
 
 | Reason | Nginx | Apache (ModSecurity) | Traefik | HAProxy | Envoy |
 |---|---:|---:|---:|---:|---:|
-| an operator the backend cannot express | 292 | 292 |  | 292 | 292 |
-| matched on a request component the target does not have | 81 | 81 | 567 | 81 | 81 |
-| part of a chain, and the target cannot require all of it | 134 | 134 | 134 | 134 | 134 |
+| an operator the backend cannot express | 293 | 293 |  | 293 | 293 |
+| matched on a request component the target does not have | 81 | 81 | 571 | 81 | 81 |
+| part of a chain, and the target cannot require all of it | 135 | 135 | 135 | 135 | 135 |
 | not a rule: it changes another rule | 55 | 55 | 55 | 55 | 55 |
 | it refuses ordinary traffic once converted | 11 | 17 |  | 9 | 5 |
+| it records and does not refuse | 5 | 5 |  | 5 | 5 |
+| longer than the target accepts | 19 |  |  |  |  |
 | its severity is below what refuses, and the target cannot only record |  |  | 1 | 8 | 8 |
-| longer than the target accepts | 16 |  |  |  |  |
-| it records and does not refuse | 3 | 3 |  | 3 | 3 |
 
 **What a written rule loses**, in how many of them:
 
 | Loss | Nginx | Apache (ModSecurity) | Traefik | HAProxy | Envoy |
 |---|---:|---:|---:|---:|---:|
-| matched on other variables than the rule names | 152 | 166 | 3 | 172 | 176 |
-| transformations the rule was written to run after are not applied | 121 | 121 | 2 | 120 | 124 |
+| matched on other variables than the rule names | 149 | 166 | 3 | 173 | 177 |
+| transformations the rule was written to run after are not applied | 122 | 122 | 2 | 121 | 125 |
 <!-- coverage:end -->
 
 The nginx figures above are measured on the rules in its row here. The table is
